@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Fusion64 Low Stock Alerts
+ * Plugin Name:       Fusion64 Low Stock Alerts for WooCommerce
  * Plugin URI:        https://fusion64.com/woocommerce-plugins
  * Description:       One daily email listing every WooCommerce product and variation that is low or out of stock, plus a reorder list with suggested quantities and CSV export.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'F64LSA_VERSION', '1.0.0' );
+define( 'F64LSA_VERSION', '1.0.1' );
 define( 'F64LSA_OPTION', 'f64lsa_settings' );
 define( 'F64LSA_CRON', 'f64lsa_daily_digest' );
 
@@ -58,6 +58,9 @@ final class F64LSA_Plugin {
 		if ( ! wp_next_scheduled( F64LSA_CRON ) ) {
 			self::schedule();
 		}
+
+		require_once __DIR__ . '/includes/class-f64lsa-review-notice.php';
+		F64LSA_Review_Notice::init();
 	}
 
 	/**
@@ -431,7 +434,11 @@ final class F64LSA_Plugin {
 		}
 		$html .= '</table><p><a href="' . esc_url( admin_url( 'admin.php?page=f64lsa' ) ) . '">' . esc_html__( 'Open the full reorder list', 'fusion64-low-stock-alerts' ) . '</a></p>';
 
-		return wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) ) ? 'sent' : 'fail';
+		if ( ! wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) ) ) {
+			return 'fail';
+		}
+		F64LSA_Review_Notice::increment();
+		return 'sent';
 	}
 
 	/**
