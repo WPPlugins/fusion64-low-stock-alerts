@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name:       Fusion64 Low Stock Alerts for WooCommerce
- * Plugin URI:        https://fusion64.com/woocommerce-plugins
+ * Plugin Name:       Low Stock Alerts & Reorder List for WooCommerce – Zeejay Studio
+ * Plugin URI:        https://wordpress.org/plugins/fusion64-low-stock-alerts/
  * Description:       One daily email listing every WooCommerce product and variation that is low or out of stock, plus a reorder list with suggested quantities and CSV export.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
- * Author:            Fusion64
- * Author URI:        https://fusion64.com
+ * Author:            Zeejay Studio
+ * Author URI:        https://profiles.wordpress.org/zeejay90/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       fusion64-low-stock-alerts
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'F64LSA_VERSION', '1.0.1' );
+define( 'F64LSA_VERSION', '1.0.2' );
 define( 'F64LSA_OPTION', 'f64lsa_settings' );
 define( 'F64LSA_CRON', 'f64lsa_daily_digest' );
 
@@ -55,6 +55,7 @@ final class F64LSA_Plugin {
 		add_action( 'admin_post_f64lsa_send_now', array( __CLASS__, 'send_now' ) );
 		add_action( F64LSA_CRON, array( __CLASS__, 'send_digest' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( __CLASS__, 'action_links' ) );
+
 		if ( ! wp_next_scheduled( F64LSA_CRON ) ) {
 			self::schedule();
 		}

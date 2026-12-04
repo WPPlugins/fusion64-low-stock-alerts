@@ -1,10 +1,10 @@
-=== Fusion64 Low Stock Alerts for WooCommerce ===
+=== Low Stock Alerts & Reorder List for WooCommerce – Zeejay Studio ===
 Contributors: zeejay90
 Tags: low stock, stock alert, stock notification, inventory, reorder
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Low stock notification for WooCommerce: one daily email listing every low or out
 
 == Description ==
 
-Need a WooCommerce low stock alert you will actually read? WooCommerce sends a separate email each time a single product drops to low stock, and those emails are easy to miss. Fusion64 Low Stock Alerts gives you one clear daily summary and a reorder list you can send to your supplier.
+Need a WooCommerce low stock alert you will actually read? WooCommerce sends a separate email each time a single product drops to low stock, and those emails are easy to miss. Low Stock Alerts gives you one clear daily summary and a reorder list you can send to your supplier.
 
 **Features**
 
@@ -50,6 +50,10 @@ The email only goes out when at least one product is low on stock (unless you tu
 2. The daily email.
 
 == Changelog ==
+
+= 1.0.2 =
+* New plugin name: Low Stock Alerts & Reorder List for WooCommerce.
+* The plugin is now published by Zeejay Studio (same author account, settings and support).
 
 = 1.0.1 =
 * A one-time, dismissible notice asking for a review after your first low-stock email has been sent.
